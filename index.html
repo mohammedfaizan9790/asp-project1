@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simple Guess the Number Game</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f9;
+      text-align: center;
+      padding-top: 50px;
+    }
+
+    .box {
+      background-color: white;
+      border: 2px solid #ddd;
+      border-radius: 10px;
+      display: inline-block;
+      padding: 30px;
+      width: 300px;
+    }
+
+    input {
+      padding: 8px;
+      width: 80%;
+      margin-top: 10px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      margin-top: 10px;
+      padding: 8px 15px;
+      border: none;
+      border-radius: 5px;
+      background-color: #4CAF50;
+      color: white;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #45a049;
+    }
+
+    p {
+      font-size: 16px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="box">
+    <h2> Guess the Number</h2>
+    <p>I'm thinking of a number between 1 and 100</p>
+
+    <input type="number" id="guess" placeholder="Enter your guess">
+    <br>
+    <button onclick="check()">Check</button>
+    <button onclick="restart()">Restart</button>
+
+    <p id="message"></p>
+  </div>
+
+  <script>
+    // make random number
+    let secret = Math.floor(Math.random() * 100) + 1;
+
+    // function to check guess
+    function check() {
+      let num = document.getElementById("guess").value;
+      let msg = document.getElementById("message");
+
+      if (num == "") {
+        msg.textContent = "  enter a number";
+      } else if (num == secret) {
+        msg.textContent = " Correct You guessed ";
+      } else if (num > secret) {
+        msg.textContent = "  high! Try again.";
+      } else {
+        msg.textContent = " low! Try again.";
+      }
+    }
+
+    // restart the game
+    function restart() {
+      secret = Math.floor(Math.random() * 100) + 1;
+      document.getElementById("guess").value = "";
+      document.getElementById("message").textContent = "";
+    }
+  </script>
+
+</body>
+</html>
